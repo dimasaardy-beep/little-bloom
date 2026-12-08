@@ -1,0 +1,80 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(18, 30)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Hair" type="Polygon2D" parent="Visual"]
+color = Color(0.42, 0.27, 0.18, 1)
+polygon = PackedVector2Array(-7.5, -32, 0, -34.5, 7.5, -32, 8, -26, 7, -20, 0, -18, -7, -20, -8, -26)
+
+[node name="BootLeft" type="Polygon2D" parent="Visual"]
+color = Color(0.35, 0.24, 0.18, 1)
+polygon = PackedVector2Array(-9, -3, -2, -3, -2, 0, -9, 0)
+
+[node name="BootRight" type="Polygon2D" parent="Visual"]
+color = Color(0.35, 0.24, 0.18, 1)
+polygon = PackedVector2Array(2, -3, 9, -3, 9, 0, 2, 0)
+
+[node name="Dress" type="Polygon2D" parent="Visual"]
+color = Color(0.36, 0.62, 0.52, 1)
+polygon = PackedVector2Array(-7, -19, 7, -19, 12, -1, -12, -1)
+
+[node name="Apron" type="Polygon2D" parent="Visual"]
+color = Color(0.95, 0.88, 0.72, 1)
+polygon = PackedVector2Array(-4, -16, 4, -16, 5, -2, -5, -2)
+
+[node name="ArmLeft" type="Polygon2D" parent="Visual"]
+color = Color(0.96, 0.8, 0.65, 1)
+polygon = PackedVector2Array(-7, -18, -10, -11, -8, -10, -5, -17)
+
+[node name="ArmRight" type="Polygon2D" parent="Visual"]
+color = Color(0.96, 0.8, 0.65, 1)
+polygon = PackedVector2Array(7, -18, 10, -11, 8, -10, 5, -17)
+
+[node name="Head" type="Polygon2D" parent="Visual"]
+color = Color(0.96, 0.8, 0.65, 1)
+polygon = PackedVector2Array(-5.5, -31, 0, -33, 5.5, -31, 6.5, -26, 5.5, -21, 0, -19, -5.5, -21, -6.5, -26)
+
+[node name="EyeLeft" type="Polygon2D" parent="Visual"]
+color = Color(0.18, 0.13, 0.12, 1)
+polygon = PackedVector2Array(1.5, -28.5, 2.7, -28.5, 2.7, -25.5, 1.5, -25.5)
+
+[node name="EyeRight" type="Polygon2D" parent="Visual"]
+color = Color(0.18, 0.13, 0.12, 1)
+polygon = PackedVector2Array(4.3, -28.5, 5.5, -28.5, 5.5, -25.5, 4.3, -25.5)
+
+[node name="HatBrim" type="Polygon2D" parent="Visual"]
+color = Color(0.95, 0.79, 0.38, 1)
+polygon = PackedVector2Array(-11, -33.5, 11, -33.5, 11, -35.5, -11, -35.5)
+
+[node name="HatCrown" type="Polygon2D" parent="Visual"]
+color = Color(0.89, 0.71, 0.31, 1)
+polygon = PackedVector2Array(-5, -35.5, 5, -35.5, 4, -41, -4, -41)
+
+[node name="HatBand" type="Polygon2D" parent="Visual"]
+color = Color(0.85, 0.45, 0.45, 1)
+polygon = PackedVector2Array(-5, -37, 5, -37, 5, -36, -5, -36)
+
+[node name="HatFlower" type="Polygon2D" parent="Visual"]
+color = Color(0.95, 0.55, 0.68, 1)
+polygon = PackedVector2Array(7, -37.5, 8.6, -36.6, 9, -35, 8.6, -33.4, 7, -32.5, 5.4, -33.4, 5, -35, 5.4, -36.6)
+
+[node name="HatFlowerCenter" type="Polygon2D" parent="Visual"]
+color = Color(0.98, 0.85, 0.4, 1)
+polygon = PackedVector2Array(6.5, -35.5, 7.5, -35.5, 7.5, -34.5, 6.5, -34.5)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -48)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0

@@ -1,0 +1,80 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/objective_ui.gd" id="1_obj_ui"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
+bg_color = Color(1, 0.94902, 0.831373, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.38, 0.25, 0.16, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0.08, 0.05, 0.03, 0.25)
+shadow_size = 4
+shadow_offset = Vector2(0, 2)
+
+[node name="ObjectiveUI" type="CanvasLayer"]
+layer = 6
+script = ExtResource("1_obj_ui")
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -178.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 68.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="TitleLabel" type="Label" parent="Panel"]
+offset_left = 6.0
+offset_top = 3.0
+offset_right = 162.0
+offset_bottom = 15.0
+theme_override_colors/font_color = Color(0.32, 0.2, 0.12, 1)
+theme_override_font_sizes/font_size = 8
+text = "First Flower Collection"
+horizontal_alignment = 1
+
+[node name="BluebellProgress" type="Label" parent="Panel"]
+offset_left = 8.0
+offset_top = 16.0
+offset_right = 84.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.38, 0.28, 0.18, 1)
+theme_override_font_sizes/font_size = 8
+text = "Bluebell: 0/3"
+
+[node name="LavenderProgress" type="Label" parent="Panel"]
+offset_left = 86.0
+offset_top = 16.0
+offset_right = 162.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.38, 0.28, 0.18, 1)
+theme_override_font_sizes/font_size = 8
+text = "Lavender: 0/3"
+
+[node name="WoodsStatus" type="Label" parent="Panel"]
+offset_left = 8.0
+offset_top = 29.0
+offset_right = 160.0
+offset_bottom = 41.0
+theme_override_colors/font_color = Color(0.68, 0.35, 0.22, 1)
+theme_override_font_sizes/font_size = 8
+text = "Woods: Locked (50c)"
+
+[node name="HintLabel" type="Label" parent="Panel"]
+offset_left = 6.0
+offset_top = 43.0
+offset_right = 162.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.55, 0.45, 0.35, 1)
+theme_override_font_sizes/font_size = 7
+text = "Gather flowers & unlock woods"
+horizontal_alignment = 1

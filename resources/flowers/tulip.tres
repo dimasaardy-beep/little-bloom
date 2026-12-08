@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FlowerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/flowers/flower_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "tulip"
+flower_name = "Tulip"
+sell_price = 10
+description = "An elegant cup-shaped flower with vibrant pink petals, beloved by garden visitors."

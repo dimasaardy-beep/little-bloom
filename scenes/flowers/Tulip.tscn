@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[node name="Tulip" type="Node2D"]
+
+[node name="Stem" type="Polygon2D" parent="."]
+color = Color(0.35, 0.55, 0.3, 1)
+polygon = PackedVector2Array(-1, 0, 1, 0, 1, -20, -1, -20)
+
+[node name="LeafLeft" type="Polygon2D" parent="."]
+color = Color(0.4, 0.62, 0.34, 1)
+polygon = PackedVector2Array(-1, -2, -9, -12, -11, -9, -3, 0)
+
+[node name="LeafRight" type="Polygon2D" parent="."]
+color = Color(0.4, 0.62, 0.34, 1)
+polygon = PackedVector2Array(1, -2, 9, -12, 11, -9, 3, 0)
+
+[node name="Blossom" type="Polygon2D" parent="."]
+color = Color(0.91, 0.47, 0.54, 1)
+polygon = PackedVector2Array(-5, -20, -6, -26, -4, -30, -1, -28, 0, -31, 1, -28, 4, -30, 6, -26, 5, -20, 2, -17, -2, -17)
+
+[node name="BlossomHighlight" type="Polygon2D" parent="."]
+color = Color(0.96, 0.63, 0.69, 1)
+polygon = PackedVector2Array(-1, -29, 2, -27, 3, -23, 1, -19, -1, -20, -2, -24)

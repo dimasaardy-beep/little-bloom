@@ -1,0 +1,124 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_completed_ui.gd" id="1_comp_ui"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(1, 0.94902, 0.831373, 0.98)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.38, 0.25, 0.16, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0.08, 0.05, 0.03, 0.4)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[node name="GameCompletedUI" type="CanvasLayer"]
+layer = 20
+visible = false
+script = ExtResource("1_comp_ui")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.05, 0.04, 0.5)
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -125.0
+offset_right = 170.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="TitleBar" type="ColorRect" parent="Panel"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 332.0
+offset_bottom = 32.0
+color = Color(0.45, 0.3, 0.19, 1)
+
+[node name="Title" type="Label" parent="Panel"]
+offset_left = 0.0
+offset_top = 10.0
+offset_right = 340.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(1, 0.96, 0.85, 1)
+theme_override_font_sizes/font_size = 13
+text = "🌸 Collection Completed! 🌸"
+horizontal_alignment = 1
+
+[node name="Congratulations" type="Label" parent="Panel"]
+offset_left = 16.0
+offset_top = 38.0
+offset_right = 324.0
+offset_bottom = 76.0
+theme_override_colors/font_color = Color(0.35, 0.22, 0.14, 1)
+theme_override_font_sizes/font_size = 9
+text = "Congratulations, Florist!
+You have gathered the rare woodland blossoms, unlocked Whispering Woods, and completed your very first Grand Flower Collection!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StatsBox" type="ColorRect" parent="Panel"]
+offset_left = 18.0
+offset_top = 82.0
+offset_right = 322.0
+offset_bottom = 172.0
+color = Color(0.93, 0.84, 0.68, 0.55)
+
+[node name="StatsTitle" type="Label" parent="Panel/StatsBox"]
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 300.0
+offset_bottom = 15.0
+theme_override_colors/font_color = Color(0.45, 0.3, 0.18, 1)
+theme_override_font_sizes/font_size = 8
+text = "— Florist Journey Summary —"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="Panel"]
+offset_left = 24.0
+offset_top = 98.0
+offset_right = 316.0
+offset_bottom = 168.0
+theme_override_colors/font_color = Color(0.28, 0.18, 0.12, 1)
+theme_override_font_sizes/font_size = 9
+text = "Bluebells Gathered: 3/3
+Lavender Gathered: 3/3
+Total Flowers Picked: 12
+Total Coins Earned: 69 Coins
+Whispering Woods: Explored & Unlocked ✨"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Panel"]
+offset_left = 18.0
+offset_top = 186.0
+offset_right = 322.0
+offset_bottom = 222.0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ContinueButton" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(136, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Keep Exploring"
+
+[node name="PlayAgainButton" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(136, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Play Again"

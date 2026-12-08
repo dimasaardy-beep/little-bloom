@@ -1,0 +1,12 @@
+
+# Godot
+.godot/
+/android/
+*.translation
+
+# Exported game
+*.exe
+*.pck
+
+# Test logs
+test_*output.txt

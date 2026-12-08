@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FlowerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/flowers/flower_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "lavender"
+flower_name = "Lavender"
+sell_price = 15
+description = "A fragrant purple bloom known for its soothing floral aroma and graceful stems."

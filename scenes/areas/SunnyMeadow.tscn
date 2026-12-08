@@ -1,0 +1,381 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/areas/sunny_meadow.gd" id="1_area"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/flowers/Flower.tscn" id="3_flower"]
+[ext_resource type="Script" path="res://scripts/shop/shop_entrance.gd" id="4_shop_entrance"]
+[ext_resource type="Script" path="res://scripts/areas/area_signpost.gd" id="5_signpost"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(2560, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(16, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shop_door"]
+size = Vector2(36, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_signpost"]
+size = Vector2(36, 48)
+
+[node name="SunnyMeadow" type="Node2D"]
+script = ExtResource("1_area")
+camera_bounds = Rect2i(0, 0, 2560, 480)
+
+[node name="Background" type="Node2D" parent="."]
+z_index = -100
+
+[node name="Sky" type="Polygon2D" parent="Background"]
+color = Color(0.66, 0.86, 0.94, 1)
+polygon = PackedVector2Array(0, 0, 2560, 0, 2560, 480, 0, 480)
+
+[node name="SunHalo" type="Polygon2D" parent="Background"]
+position = Vector2(300, 125)
+color = Color(1, 0.92, 0.69, 0.35)
+polygon = PackedVector2Array(0, -52, 26, -45, 45, -26, 52, 0, 45, 26, 26, 45, 0, 52, -26, 45, -45, 26, -52, 0, -45, -26, -26, -45)
+
+[node name="Sun" type="Polygon2D" parent="Background"]
+position = Vector2(300, 125)
+color = Color(1, 0.87, 0.54, 1)
+polygon = PackedVector2Array(0, -36, 18, -31, 31, -18, 36, 0, 31, 18, 18, 31, 0, 36, -18, 31, -31, 18, -36, 0, -31, -18, -18, -31)
+
+[node name="FarHills" type="Polygon2D" parent="Background"]
+color = Color(0.75, 0.88, 0.71, 1)
+polygon = PackedVector2Array(0, 340, 0, 320, 120, 280, 280, 245, 420, 255, 560, 300, 700, 275, 840, 235, 980, 250, 1120, 295, 1260, 305, 1400, 270, 1540, 240, 1680, 255, 1820, 300, 1960, 280, 2100, 245, 2240, 255, 2380, 295, 2500, 310, 2560, 300, 2560, 340)
+
+[node name="NearHills" type="Polygon2D" parent="Background"]
+color = Color(0.56, 0.77, 0.5, 1)
+polygon = PackedVector2Array(0, 340, 0, 310, 100, 290, 250, 265, 400, 280, 550, 315, 700, 300, 850, 270, 1000, 250, 1150, 270, 1300, 310, 1450, 320, 1600, 290, 1750, 265, 1900, 280, 2050, 320, 2200, 300, 2350, 275, 2500, 295, 2560, 320, 2560, 340)
+
+[node name="Clouds" type="Node2D" parent="Background"]
+
+[node name="Cloud1" type="Polygon2D" parent="Background/Clouds"]
+position = Vector2(250, 125)
+scale = Vector2(0.9, 0.9)
+color = Color(1, 0.98, 0.91, 0.95)
+polygon = PackedVector2Array(-58, 8, -52, -4, -40, -10, -30, -22, -14, -26, -2, -17, 14, -21, 30, -13, 43, -3, 52, 8, 44, 12, -48, 12)
+
+[node name="Cloud2" type="Polygon2D" parent="Background/Clouds"]
+position = Vector2(900, 95)
+scale = Vector2(0.7, 0.7)
+color = Color(1, 0.98, 0.91, 0.95)
+polygon = PackedVector2Array(-58, 8, -52, -4, -40, -10, -30, -22, -14, -26, -2, -17, 14, -21, 30, -13, 43, -3, 52, 8, 44, 12, -48, 12)
+
+[node name="Cloud3" type="Polygon2D" parent="Background/Clouds"]
+position = Vector2(1500, 145)
+scale = Vector2(1.15, 1.15)
+color = Color(1, 0.98, 0.91, 0.95)
+polygon = PackedVector2Array(-58, 8, -52, -4, -40, -10, -30, -22, -14, -26, -2, -17, 14, -21, 30, -13, 43, -3, 52, 8, 44, 12, -48, 12)
+
+[node name="Cloud4" type="Polygon2D" parent="Background/Clouds"]
+position = Vector2(2180, 110)
+scale = Vector2(0.85, 0.85)
+color = Color(1, 0.98, 0.91, 0.95)
+polygon = PackedVector2Array(-58, 8, -52, -4, -40, -10, -30, -22, -14, -26, -2, -17, 14, -21, 30, -13, 43, -3, 52, 8, 44, 12, -48, 12)
+
+[node name="Trees" type="Node2D" parent="."]
+z_index = -10
+
+[node name="Tree1" type="Node2D" parent="Trees"]
+position = Vector2(240, 300)
+
+[node name="Trunk" type="Polygon2D" parent="Trees/Tree1"]
+color = Color(0.48, 0.33, 0.22, 1)
+polygon = PackedVector2Array(-7, 0, 7, 0, 5, -45, -5, -45)
+
+[node name="Canopy" type="Polygon2D" parent="Trees/Tree1"]
+color = Color(0.42, 0.65, 0.35, 1)
+polygon = PackedVector2Array(0, -108, 19, -104, 33, -92, 38, -70, 33, -48, 19, -36, 0, -32, -19, -36, -33, -48, -38, -70, -33, -92, -19, -104)
+
+[node name="CanopyHighlight" type="Polygon2D" parent="Trees/Tree1"]
+color = Color(0.53, 0.76, 0.42, 1)
+polygon = PackedVector2Array(-12, -98, -3, -94, 1, -86, -1, -76, -9, -70, -18, -73, -23, -81, -21, -91)
+
+[node name="FlowerShopBuilding" type="Node2D" parent="."]
+position = Vector2(370, 300)
+
+[node name="Shadow" type="Polygon2D" parent="FlowerShopBuilding"]
+color = Color(0.2, 0.35, 0.18, 0.3)
+polygon = PackedVector2Array(-54, 0, 54, 0, 58, 6, -58, 6)
+
+[node name="Wall" type="Polygon2D" parent="FlowerShopBuilding"]
+color = Color(0.95, 0.9, 0.82, 1)
+polygon = PackedVector2Array(-48, 0, 48, 0, 48, -75, -48, -75)
+
+[node name="WallBase" type="Polygon2D" parent="FlowerShopBuilding"]
+color = Color(0.78, 0.68, 0.58, 1)
+polygon = PackedVector2Array(-48, 0, 48, 0, 48, -12, -48, -12)
+
+[node name="Roof" type="Polygon2D" parent="FlowerShopBuilding"]
+color = Color(0.78, 0.38, 0.28, 1)
+polygon = PackedVector2Array(-56, -72, 56, -72, 44, -105, -44, -105)
+
+[node name="RoofRidge" type="Polygon2D" parent="FlowerShopBuilding"]
+color = Color(0.65, 0.28, 0.2, 1)
+polygon = PackedVector2Array(-46, -105, 46, -105, 46, -108, -46, -108)
+
+[node name="Awning" type="Polygon2D" parent="FlowerShopBuilding"]
+color = Color(0.94, 0.55, 0.62, 1)
+polygon = PackedVector2Array(-24, -48, 24, -48, 28, -40, -28, -40)
+
+[node name="WindowLeft" type="Polygon2D" parent="FlowerShopBuilding"]
+color = Color(0.68, 0.85, 0.92, 1)
+polygon = PackedVector2Array(-40, -25, -24, -25, -24, -42, -40, -42)
+
+[node name="WindowBoxLeft" type="Polygon2D" parent="FlowerShopBuilding"]
+color = Color(0.52, 0.35, 0.22, 1)
+polygon = PackedVector2Array(-42, -22, -22, -22, -22, -25, -42, -25)
+
+[node name="FlowersLeft" type="Polygon2D" parent="FlowerShopBuilding"]
+color = Color(0.96, 0.8, 0.25, 1)
+polygon = PackedVector2Array(-40, -25, -24, -25, -26, -29, -32, -27, -38, -29)
+
+[node name="WindowRight" type="Polygon2D" parent="FlowerShopBuilding"]
+color = Color(0.68, 0.85, 0.92, 1)
+polygon = PackedVector2Array(24, -25, 40, -25, 40, -42, 24, -42)
+
+[node name="WindowBoxRight" type="Polygon2D" parent="FlowerShopBuilding"]
+color = Color(0.52, 0.35, 0.22, 1)
+polygon = PackedVector2Array(22, -22, 42, -22, 42, -25, 22, -25)
+
+[node name="FlowersRight" type="Polygon2D" parent="FlowerShopBuilding"]
+color = Color(0.96, 0.55, 0.68, 1)
+polygon = PackedVector2Array(24, -25, 40, -25, 38, -29, 32, -27, 26, -29)
+
+[node name="SignBoard" type="Polygon2D" parent="FlowerShopBuilding"]
+color = Color(0.48, 0.32, 0.2, 1)
+polygon = PackedVector2Array(-32, -60, 32, -60, 32, -72, -32, -72)
+
+[node name="SignLabel" type="Label" parent="FlowerShopBuilding"]
+offset_left = -32.0
+offset_top = -73.0
+offset_right = 32.0
+offset_bottom = -59.0
+theme_override_colors/font_color = Color(1, 0.96, 0.88, 1)
+theme_override_font_sizes/font_size = 7
+text = "Flower Shop"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ShopEntrance" type="Area2D" parent="FlowerShopBuilding"]
+script = ExtResource("4_shop_entrance")
+target_scene = "res://scenes/shop/FlowerShop.tscn"
+prompt_text = "E  Enter Shop"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FlowerShopBuilding/ShopEntrance"]
+position = Vector2(0, -26)
+shape = SubResource("RectangleShape2D_shop_door")
+
+[node name="DoorFrame" type="Polygon2D" parent="FlowerShopBuilding/ShopEntrance"]
+color = Color(0.45, 0.3, 0.18, 1)
+polygon = PackedVector2Array(-14, 0, 14, 0, 14, -50, -14, -50)
+
+[node name="DoorWood" type="Polygon2D" parent="FlowerShopBuilding/ShopEntrance"]
+color = Color(0.58, 0.4, 0.26, 1)
+polygon = PackedVector2Array(-11, 0, 11, 0, 11, -47, -11, -47)
+
+[node name="DoorKnob" type="Polygon2D" parent="FlowerShopBuilding/ShopEntrance"]
+color = Color(0.96, 0.82, 0.25, 1)
+polygon = PackedVector2Array(6, -22, 9, -22, 9, -19, 6, -19)
+
+[node name="Prompt" type="Label" parent="FlowerShopBuilding/ShopEntrance"]
+z_index = 10
+offset_left = -60.0
+offset_top = -70.0
+offset_right = 60.0
+offset_bottom = -54.0
+theme_override_colors/font_color = Color(1, 0.98, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.17, 0.12, 0.1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "E  Enter Shop"
+horizontal_alignment = 1
+
+[node name="TrailSignpost" type="Area2D" parent="."]
+position = Vector2(460, 300)
+script = ExtResource("5_signpost")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrailSignpost"]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_signpost")
+
+[node name="Post" type="Polygon2D" parent="TrailSignpost"]
+color = Color(0.48, 0.32, 0.2, 1)
+polygon = PackedVector2Array(-3, 0, 3, 0, 2, -42, -2, -42)
+
+[node name="SignBoardLeft" type="Polygon2D" parent="TrailSignpost"]
+color = Color(0.65, 0.46, 0.3, 1)
+polygon = PackedVector2Array(-18, -36, 6, -36, 8, -26, -18, -26, -22, -31)
+
+[node name="SignBoardRight" type="Polygon2D" parent="TrailSignpost"]
+color = Color(0.72, 0.52, 0.35, 1)
+polygon = PackedVector2Array(-6, -24, 20, -24, 24, -19, 20, -14, -6, -14)
+
+[node name="Prompt" type="Label" parent="TrailSignpost"]
+z_index = 10
+offset_left = -60.0
+offset_top = -62.0
+offset_right = 60.0
+offset_bottom = -46.0
+theme_override_colors/font_color = Color(1, 0.98, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.17, 0.12, 0.1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "E  Travel Map"
+horizontal_alignment = 1
+
+[node name="TrailSignpostEast" type="Area2D" parent="."]
+position = Vector2(2300, 300)
+script = ExtResource("5_signpost")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrailSignpostEast"]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_signpost")
+
+[node name="Post" type="Polygon2D" parent="TrailSignpostEast"]
+color = Color(0.48, 0.32, 0.2, 1)
+polygon = PackedVector2Array(-3, 0, 3, 0, 2, -42, -2, -42)
+
+[node name="SignBoardLeft" type="Polygon2D" parent="TrailSignpostEast"]
+color = Color(0.65, 0.46, 0.3, 1)
+polygon = PackedVector2Array(-18, -36, 6, -36, 8, -26, -18, -26, -22, -31)
+
+[node name="SignBoardRight" type="Polygon2D" parent="TrailSignpostEast"]
+color = Color(0.72, 0.52, 0.35, 1)
+polygon = PackedVector2Array(-6, -24, 20, -24, 24, -19, 20, -14, -6, -14)
+
+[node name="Prompt" type="Label" parent="TrailSignpostEast"]
+z_index = 10
+offset_left = -60.0
+offset_top = -62.0
+offset_right = 60.0
+offset_bottom = -46.0
+theme_override_colors/font_color = Color(1, 0.98, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.17, 0.12, 0.1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "E  Travel Map"
+horizontal_alignment = 1
+
+[node name="Tree2" type="Node2D" parent="Trees"]
+position = Vector2(1120, 300)
+scale = Vector2(0.85, 0.85)
+
+[node name="Trunk" type="Polygon2D" parent="Trees/Tree2"]
+color = Color(0.48, 0.33, 0.22, 1)
+polygon = PackedVector2Array(-7, 0, 7, 0, 5, -45, -5, -45)
+
+[node name="Canopy" type="Polygon2D" parent="Trees/Tree2"]
+color = Color(0.42, 0.65, 0.35, 1)
+polygon = PackedVector2Array(0, -108, 19, -104, 33, -92, 38, -70, 33, -48, 19, -36, 0, -32, -19, -36, -33, -48, -38, -70, -33, -92, -19, -104)
+
+[node name="CanopyHighlight" type="Polygon2D" parent="Trees/Tree2"]
+color = Color(0.53, 0.76, 0.42, 1)
+polygon = PackedVector2Array(-12, -98, -3, -94, 1, -86, -1, -76, -9, -70, -18, -73, -23, -81, -21, -91)
+
+[node name="Tree3" type="Node2D" parent="Trees"]
+position = Vector2(1800, 300)
+scale = Vector2(1.15, 1.15)
+
+[node name="Trunk" type="Polygon2D" parent="Trees/Tree3"]
+color = Color(0.48, 0.33, 0.22, 1)
+polygon = PackedVector2Array(-7, 0, 7, 0, 5, -45, -5, -45)
+
+[node name="Canopy" type="Polygon2D" parent="Trees/Tree3"]
+color = Color(0.42, 0.65, 0.35, 1)
+polygon = PackedVector2Array(0, -108, 19, -104, 33, -92, 38, -70, 33, -48, 19, -36, 0, -32, -19, -36, -33, -48, -38, -70, -33, -92, -19, -104)
+
+[node name="CanopyHighlight" type="Polygon2D" parent="Trees/Tree3"]
+color = Color(0.53, 0.76, 0.42, 1)
+polygon = PackedVector2Array(-12, -98, -3, -94, 1, -86, -1, -76, -9, -70, -18, -73, -23, -81, -21, -91)
+
+[node name="Tree4" type="Node2D" parent="Trees"]
+position = Vector2(2360, 300)
+scale = Vector2(0.9, 0.9)
+
+[node name="Trunk" type="Polygon2D" parent="Trees/Tree4"]
+color = Color(0.48, 0.33, 0.22, 1)
+polygon = PackedVector2Array(-7, 0, 7, 0, 5, -45, -5, -45)
+
+[node name="Canopy" type="Polygon2D" parent="Trees/Tree4"]
+color = Color(0.42, 0.65, 0.35, 1)
+polygon = PackedVector2Array(0, -108, 19, -104, 33, -92, 38, -70, 33, -48, 19, -36, 0, -32, -19, -36, -33, -48, -38, -70, -33, -92, -19, -104)
+
+[node name="CanopyHighlight" type="Polygon2D" parent="Trees/Tree4"]
+color = Color(0.53, 0.76, 0.42, 1)
+polygon = PackedVector2Array(-12, -98, -3, -94, 1, -86, -1, -76, -9, -70, -18, -73, -23, -81, -21, -91)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(1280, 390)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Grass" type="Polygon2D" parent="Ground"]
+color = Color(0.45, 0.72, 0.36, 1)
+polygon = PackedVector2Array(-1280, -90, 1280, -90, 1280, -74, -1280, -74)
+
+[node name="GrassTop" type="Polygon2D" parent="Ground"]
+color = Color(0.56, 0.8, 0.43, 1)
+polygon = PackedVector2Array(-1280, -90, 1280, -90, 1280, -86, -1280, -86)
+
+[node name="Soil" type="Polygon2D" parent="Ground"]
+color = Color(0.54, 0.38, 0.26, 1)
+polygon = PackedVector2Array(-1280, -74, 1280, -74, 1280, 90, -1280, 90)
+
+[node name="SoilDark" type="Polygon2D" parent="Ground"]
+color = Color(0.47, 0.33, 0.23, 1)
+polygon = PackedVector2Array(-1280, 30, 1280, 30, 1280, 90, -1280, 90)
+
+[node name="BoundaryLeft" type="StaticBody2D" parent="."]
+position = Vector2(-8, 240)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoundaryLeft"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="BoundaryRight" type="StaticBody2D" parent="."]
+position = Vector2(2568, 240)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoundaryRight"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Flowers" type="Node2D" parent="."]
+
+[node name="Daisy1" parent="Flowers" instance=ExtResource("3_flower")]
+position = Vector2(520, 300)
+flower_type = 0
+
+[node name="Tulip1" parent="Flowers" instance=ExtResource("3_flower")]
+position = Vector2(700, 300)
+flower_type = 1
+
+[node name="Dandelion1" parent="Flowers" instance=ExtResource("3_flower")]
+position = Vector2(880, 300)
+flower_type = 2
+
+[node name="Daisy2" parent="Flowers" instance=ExtResource("3_flower")]
+position = Vector2(1240, 300)
+flower_type = 0
+
+[node name="Tulip2" parent="Flowers" instance=ExtResource("3_flower")]
+position = Vector2(1480, 300)
+flower_type = 1
+
+[node name="Dandelion2" parent="Flowers" instance=ExtResource("3_flower")]
+position = Vector2(1660, 300)
+flower_type = 2
+
+[node name="Daisy3" parent="Flowers" instance=ExtResource("3_flower")]
+position = Vector2(2000, 300)
+flower_type = 0
+
+[node name="Tulip3" parent="Flowers" instance=ExtResource("3_flower")]
+position = Vector2(2230, 300)
+flower_type = 1
+
+[node name="Dandelion3" parent="Flowers" instance=ExtResource("3_flower")]
+position = Vector2(2440, 300)
+flower_type = 2
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(180, 250)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AreaData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/areas/area_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "sunny_meadow"
+area_name = "Sunny Meadow"
+unlock_cost = 0
+is_initially_unlocked = true
+description = "A cheerful, sunlit meadow with rolling hills. Free to explore and home to daisies, tulips, and dandelions."
+scene_path = "res://scenes/main/Main.tscn"

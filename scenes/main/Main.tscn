@@ -1,0 +1,22 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/areas/SunnyMeadow.tscn" id="1_meadow"]
+[ext_resource type="PackedScene" path="res://scenes/ui/InventoryUI.tscn" id="2_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/CoinHUD.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/AreaSelectUI.tscn" id="4_area_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ObjectiveUI.tscn" id="5_obj_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GameCompletedUI.tscn" id="6_comp_ui"]
+
+[node name="Main" type="Node2D"]
+
+[node name="SunnyMeadow" parent="." instance=ExtResource("1_meadow")]
+
+[node name="InventoryUI" parent="." instance=ExtResource("2_ui")]
+
+[node name="CoinHUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="AreaSelectUI" parent="." instance=ExtResource("4_area_ui")]
+
+[node name="ObjectiveUI" parent="." instance=ExtResource("5_obj_ui")]
+
+[node name="GameCompletedUI" parent="." instance=ExtResource("6_comp_ui")]

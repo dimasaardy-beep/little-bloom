@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/flowers/flower.gd" id="1_flower"]
+[ext_resource type="PackedScene" path="res://scenes/flowers/Daisy.tscn" id="2_daisy"]
+[ext_resource type="PackedScene" path="res://scenes/flowers/Tulip.tscn" id="3_tulip"]
+[ext_resource type="PackedScene" path="res://scenes/flowers/Dandelion.tscn" id="4_dandelion"]
+[ext_resource type="PackedScene" path="res://scenes/flowers/Bluebell.tscn" id="5_bluebell"]
+[ext_resource type="PackedScene" path="res://scenes/flowers/Lavender.tscn" id="6_lavender"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_range"]
+size = Vector2(48, 48)
+
+[node name="Flower" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_flower")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_range")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="Daisy" parent="Visuals" instance=ExtResource("2_daisy")]
+
+[node name="Tulip" parent="Visuals" instance=ExtResource("3_tulip")]
+visible = false
+
+[node name="Dandelion" parent="Visuals" instance=ExtResource("4_dandelion")]
+visible = false
+
+[node name="Bluebell" parent="Visuals" instance=ExtResource("5_bluebell")]
+visible = false
+
+[node name="Lavender" parent="Visuals" instance=ExtResource("6_lavender")]
+visible = false
+
+[node name="Prompt" type="Label" parent="."]
+z_index = 10
+offset_left = -60.0
+offset_top = -50.0
+offset_right = 60.0
+offset_bottom = -34.0
+theme_override_colors/font_color = Color(1, 0.98, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.17, 0.12, 0.1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "E  Daisy"
+horizontal_alignment = 1
+vertical_alignment = 1
